@@ -2,8 +2,6 @@
 
 Custom Turnip (Mesa Freedreno Vulkan) builds for Android, with specific hardware tuning for **Adreno 710, 720, 722, and 810**, while retaining broad compatibility across **Adreno 6xx, 7xx, and 8xx**.
 
-**Tested and tuned for POCO X6 5G and Redmi Note 13 Pro 5G (Snapdragon 7s Gen 2 / Adreno 710).**
-
 ## Hardware Coverage
 - **Primary Tuning Focus:**
   - **Adreno 710:** Snapdragon 6 Gen 1, 6 Gen 3, 6s Gen 4, 7s Gen 2
@@ -17,7 +15,7 @@ Custom Turnip (Mesa Freedreno Vulkan) builds for Android, with specific hardware
 - `Turnip-*-vX-sw.zip`: Tuned for Nintendo Switch emulators (Eden, etc.) with sysmem and color pipeline adjustments.
 - `Turnip-*-vX-win.zip`: Tuned for Winlator and DirectX emulation (DXVK / VKD3D-Proton).
 
-Latest releases: [GitHub Releases](https://github.com/Arkael-Dev/driver-adreno-710/releases)
+Latest releases: [GitHub Releases](https://github.com/Vauzi-17/710/releases)
 
 ## Runtime Configuration (`default_env.conf`)
 Optional environment variables can be overridden at runtime without rebuilding:  
@@ -33,6 +31,4 @@ BUILD_VERSION=4.5 bash turnip_builder.sh
 ```
 
 ## Credits
-Mirrored from the original repository: [Vauzi-17/710](https://github.com/Vauzi-17/710).
-
 Special thanks to **whitebelyash**, **Leb-Sun**, **Max Jividen**, **Alex Sanz**, **Dhruv Mark Collins**, **Hugo223**, and **StevenMX** for their patches, research, and contributions.
