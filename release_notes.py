@@ -182,7 +182,7 @@ def group_commits(commits):
     sorted by the "prefix:" part of the title, so a commit with an unusual
     prefix can land in the wrong group.
     """
-    groups = {"A7xx": [], "Turnip (tu)": [], "Compiler (ir3)": [], "Other": []}
+    groups = {"A7xx": [], "Turnip (tu)": [], "Compiler (ir3)": [], "Lainnya": []}
     for sha, subject in commits:
         prefix = subject.split(":", 1)[0].strip().lower() if ":" in subject else ""
         if A7XX_RE.search(subject):
@@ -231,17 +231,17 @@ def main():
     lines = []
     add = lines.append
 
-    add("> Experimental build based on Mesa (main branch).")
-    add("> Not officially supported — do **not** report issues to Mesa upstream.")
+    add("> Build eksperimental berdasarkan Mesa (cabang main).")
+    add("> Tidak didukung resmi — jangan laporkan masalah ke Mesa upstream.")
     add("")
-    add("## Support")
-    add("- Need help? https://t.me/arqzey")
+    add("## Bantuan")
+    add("- Butuh bantuan? https://t.me/arqzey")
     add("")
     add("---")
     add("")
 
     # Changes: manual notes first, then the notes file, then the default line.
-    add(f"## Changes in v{version}")
+    add(f"## Perubahan di v{version}")
     changes = [c.strip() for c in os.environ.get("CHANGES", "").split(";") if c.strip()]
     for c in changes:
         add(f"- {c}")
@@ -249,21 +249,21 @@ def main():
     if notes_file.exists():
         add(notes_file.read_text().strip())
     if not changes and not notes_file.exists():
-        add("- Synced with the latest Mesa main branch")
+        add("- Disinkronkan dengan cabang Mesa main terbaru")
     add("")
 
-    add("## Build Info")
+    add("## Info Build")
     add("| | |")
     add("|---|---|")
     add(f"| Mesa | {info['MESA_VERSION']} |")
-    add(f"| Mesa commit | [`{mesa_commit[:12]}`]({MESA_WEB}/-/commit/{mesa_commit}) ({info['MESA_COMMIT_DATE']}) |")
+    add(f"| Commit Mesa | [`{mesa_commit[:12]}`]({MESA_WEB}/-/commit/{mesa_commit}) ({info['MESA_COMMIT_DATE']}) |")
     add(f"| Vulkan | {info['VULKAN_VERSION']} |")
     if ndk:
         add(f"| Android NDK | {ndk} |")
     if glibc:
-        add(f"| glibc build host | {glibc.get('GLIBC_BUILD_HOST', '')} |")
-        add(f"| glibc build requires | glibc {glibc.get('GLIBC_REQUIRED', '?')} or newer in the rootfs |")
-    add(f"| Build date | {datetime.now(timezone.utc).strftime('%Y-%m-%d')} |")
+        add(f"| Host build glibc | {glibc.get('GLIBC_BUILD_HOST', '')} |")
+        add(f"| glibc build butuh | glibc {glibc.get('GLIBC_REQUIRED', '?')} atau lebih baru di rootfs |")
+    add(f"| Tanggal build | {datetime.now(timezone.utc).strftime('%Y-%m-%d')} |")
     add("")
 
     # Patches, per build. Section is left out for a plain upstream build.
@@ -273,9 +273,9 @@ def main():
     glibc_only = list(dict.fromkeys(
         n for v in variants for n, s in read_patch_log(f"glibc-{v}") if s == "applied"))
     if base or any(extras.values()) or glibc_only:
-        add("## Applied Patches")
+        add("## Patch yang Dipakai")
     if not base and (any(extras.values()) or glibc_only):
-        add("None in the standard build.")
+        add("Tidak ada di build standar.")
     for name in base:
         desc = patch_description(PATCH_DIR / name)
         add(f"- `{name}`" + (f" — {desc}" if desc else ""))
@@ -283,13 +283,13 @@ def main():
         if not extra:
             continue
         add("")
-        add(f"Only in the `{variant}` variant:")
+        add(f"Hanya di varian `{variant}`:")
         for name in extra:
             desc = patch_description(PATCH_DIR / name)
             add(f"- `{Path(name).name}`" + (f" — {desc}" if desc else ""))
     if glibc_only:
         add("")
-        add("Only in the glibc build:")
+        add("Hanya di build glibc:")
         for name in glibc_only:
             desc = patch_description(PATCH_DIR / name)
             add(f"- `{Path(name).name}`" + (f" — {desc}" if desc else ""))
@@ -301,11 +301,11 @@ def main():
     if result:
         prev, commits = result
         prev_name = prev.get("tag_name", "previous release")
-        add(f"## Upstream Freedreno Changes Since {prev_name}")
+        add(f"## Perubahan Freedreno Upstream Sejak {prev_name}")
         if not commits:
-            add("No new commits under `src/freedreno`.")
+            add("Tidak ada commit baru di `src/freedreno`.")
         else:
-            add(f"{len(commits)} commits under `src/freedreno`, grouped by commit title.")
+            add(f"{len(commits)} commit di `src/freedreno`, dikelompokkan berdasarkan judul commit.")
             add("")
             for title, group in group_commits(commits):
                 add("<details>")
@@ -314,22 +314,22 @@ def main():
                 for sha, subject in group[:MAX_UPSTREAM_COMMITS]:
                     add(f"- [`{sha[:10]}`]({MESA_WEB}/-/commit/{sha}) {escape(subject)}")
                 if len(group) > MAX_UPSTREAM_COMMITS:
-                    add(f"- ... and {len(group) - MAX_UPSTREAM_COMMITS} more")
+                    add(f"- ... dan {len(group) - MAX_UPSTREAM_COMMITS} lagi")
                 add("")
                 add("</details>")
                 add("")
         add("")
 
-    add("## GPU Support")
-    add("Supports all GPUs currently supported by Mesa, including Adreno 6xx, 7xx, and 8xx series.")
-    add("For the complete and up-to-date device list, see:")
+    add("## Dukungan GPU")
+    add("Mendukung semua GPU yang saat ini didukung Mesa, termasuk seri Adreno 6xx, 7xx, dan 8xx.")
+    add("Untuk daftar perangkat lengkap dan terbaru, lihat:")
     add(f"{MESA_WEB}/-/blob/main/src/freedreno/common/freedreno_devices.py")
     add("")
-    add("## Notes")
-    add("- Graphics issues may still occur depending on the game or emulator.")
-    add("- Performance and compatibility vary by device, firmware, emulator version, and game.")
-    add("- Recommended memory mode: **sysmem** (`TU_DEBUG=sysmem`).")
-    add("- Experimental build.")
+    add("## Catatan")
+    add("- Masalah grafis masih bisa terjadi tergantung game atau emulator.")
+    add("- Performa dan kompatibilitas berbeda-beda tergantung perangkat, firmware, versi emulator, dan game.")
+    add("- Mode memori yang disarankan: **sysmem** (`TU_DEBUG=sysmem`).")
+    add("- Build eksperimental.")
     if glibc:
         add("- The `.tzst` is a glibc build with X11 presentation, for Winlator and similar"
             " containers. Extract it into the rootfs. The ICD file points to"
@@ -339,11 +339,11 @@ def main():
             add(f"- The `.tzst` also contains {', '.join(f'`{e}`' for e in extra)} from the build host.")
     add("")
 
-    add("## Files")
+    add("## File")
     for f in files:
         variant, target = kind_of[f]
         if variant == "base":
-            desc = "standard build"
+            desc = "build standar"
         else:
             desc = variant_description(variant) or f"{variant} variant"
         if target == "glibc":

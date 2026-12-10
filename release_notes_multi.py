@@ -43,8 +43,8 @@ KNOWN_VARIANTS = {
         "variant_title": "Regular / Universal",
         "patch_title": "Regular / Universal (Upstream)",
         "description": (
-            "Upstream Mesa build with minimal patches for general use across "
-            "emulators and native Android apps."
+            "Build Mesa upstream dengan patch minimal untuk pemakaian umum di "
+            "emulator dan aplikasi Android native."
         ),
     },
     "sw": {
@@ -52,8 +52,8 @@ KNOWN_VARIANTS = {
         "variant_title": "Switch",
         "patch_title": "Switch (SW)",
         "description": (
-            "Build with patches for Nintendo Switch emulators (Eden, etc.), "
-            "including sysmem defaults, BGRA swap, and LRZ rescue."
+            "Build dengan patch untuk emulator Nintendo Switch (Eden, dll.), "
+            "termasuk default sysmem, BGRA swap, dan LRZ rescue."
         ),
     },
     "win": {
@@ -61,7 +61,7 @@ KNOWN_VARIANTS = {
         "variant_title": "Winlator",
         "patch_title": "Winlator / Windows (WIN)",
         "description": (
-            "Build with patches for Winlator and DXVK/vkd3d-proton, including "
+            "Build dengan patch untuk Winlator dan DXVK/vkd3d-proton, termasuk "
             "cached-coherent staging, sample shading gating, and UBO-only descriptor prefetch."
         ),
     },
@@ -70,8 +70,8 @@ KNOWN_VARIANTS = {
         "variant_title": "Unified",
         "patch_title": "Unified (UNIFIED)",
         "description": (
-            "Combined build merging the Switch, Winlator, and Vita3K patch sets "
-            "into a single driver."
+            "Build gabungan yang menyatukan patch Switch, Winlator, dan Vita3K "
+            "ke dalam satu driver."
         ),
     },
     "vita": {
@@ -79,8 +79,8 @@ KNOWN_VARIANTS = {
         "variant_title": "Vita3K",
         "patch_title": "Vita3K (VITA)",
         "description": (
-            "Build with patches targeting Vita3K, adding raster-order barrier bypass, "
-            "prim-mode control, non-sticky LRZ stencil handling, and vertex buffer deduplication."
+            "Build dengan patch untuk Vita3K, menambahkan raster-order barrier bypass, "
+            "prim-mode control, non-sticky LRZ stencil handling, dan deduplikasi vertex buffer."
         ),
     },
 }
@@ -177,13 +177,13 @@ def main():
     add = lines.append
 
     if mesa_ref_display == "main":
-        add("> Experimental build based on Mesa (main branch).")
+        add("> Build eksperimental berdasarkan Mesa (cabang main).")
     else:
-        add(f"> Experimental build based on Mesa (`{mesa_ref_display}`).")
-    add("> Not officially supported — do **not** report issues to Mesa upstream.")
+        add(f"> Build eksperimental berdasarkan Mesa (`{mesa_ref_display}`).")
+    add("> Tidak didukung resmi — jangan laporkan masalah ke Mesa upstream.")
     add("")
-    add("## Support")
-    add("- Need help? https://t.me/arqzey")
+    add("## Bantuan")
+    add("- Butuh bantuan? https://t.me/arqzey")
     add("")
     add("---")
     add("")
@@ -192,7 +192,7 @@ def main():
     changes = [c.strip() for c in os.environ.get("CHANGES", "").split(";") if c.strip()]
     notes_file = ROOT / "release_notes" / f"v{version}.md"
     if changes or notes_file.exists():
-        add(f"## Changes in v{version}")
+        add(f"## Perubahan di v{version}")
         for c in changes:
             add(f"- {c}")
         if notes_file.exists():
@@ -200,7 +200,7 @@ def main():
         add("")
 
     # Driver Variants
-    add("## Driver Variants")
+    add("## Varian Driver")
     for b in branches:
         key = b.get("key", "")
         branch_name = b.get("branch", key)
@@ -224,25 +224,25 @@ def main():
         else:
             add("- **Winlator glibc**:")
         add(
-            f"  Experimental Linux glibc build with X11 presentation for Winlator "
-            f"containers (built from branch `{g_branch}`)."
+            f"  Build glibc Linux eksperimental dengan tampilan X11 untuk container Winlator "
+            f"(dibangun dari cabang `{g_branch}`)."
         )
     add("")
 
     # Environment Configuration (default_env.conf)
     if (RELEASE_DIR / "default_env.conf").exists():
-        add("## Environment Configuration (`default_env.conf`) (Optional)")
+        add("## Konfigurasi Environment (`default_env.conf`) (Opsional)")
         add(
             f"Download: [**default_env.conf**]"
             f"(https://github.com/{repo}/releases/download/{version}/default_env.conf)"
         )
         add("")
-        add("### File Placement")
-        add("Save the downloaded `default_env.conf` file to:")
-        add("- **Per-App Storage**: `/sdcard/Android/data/<package_name>/files/default_env.conf`")
+        add("### Penempatan File")
+        add("Simpan file `default_env.conf` yang diunduh ke:")
+        add("- **Penyimpanan Per-Aplikasi**: `/sdcard/Android/data/<package_name>/files/default_env.conf`")
         add("  - Eden: `/sdcard/Android/data/<package_name>/files/default_env.conf`")
         add("  - Winlator: `/sdcard/Android/data/com.winlator/files/default_env.conf`")
-        add("- **Global Fallback**: `/sdcard/default_env.conf`")
+        add("- **Fallback Global**: `/sdcard/default_env.conf`")
         add("")
         add(
             "> **Note**: Settings already active by default in the driver are commented out "
@@ -252,24 +252,24 @@ def main():
         add("")
 
     # Build Info
-    add("## Build Info")
+    add("## Info Build")
     add("| | |")
     add("|---|---|")
     add(f"| Mesa | {primary_info['MESA_VERSION']} |")
     add(
-        f"| Mesa commit | [`{mesa_commit[:12]}`]({MESA_WEB}/-/commit/{mesa_commit}) "
+        f"| Commit Mesa | [`{mesa_commit[:12]}`]({MESA_WEB}/-/commit/{mesa_commit}) "
         f"({primary_info['MESA_COMMIT_DATE']}) |"
     )
     add(f"| Vulkan | {primary_info['VULKAN_VERSION']} |")
     if ndk:
         add(f"| Android NDK | {ndk} |")
     if glibc_info:
-        add(f"| glibc build host | {glibc_info.get('GLIBC_BUILD_HOST', '')} |")
+        add(f"| Host build glibc | {glibc_info.get('GLIBC_BUILD_HOST', '')} |")
         add(
-            f"| glibc build requires | glibc {glibc_info.get('GLIBC_REQUIRED', '?')} "
-            "or newer in the rootfs |"
+            f"| glibc build butuh | glibc {glibc_info.get('GLIBC_REQUIRED', '?')} "
+            "atau lebih baru di rootfs |"
         )
-    add(f"| Build date | {datetime.now(timezone.utc).strftime('%Y-%m-%d')} |")
+    add(f"| Tanggal build | {datetime.now(timezone.utc).strftime('%Y-%m-%d')} |")
     add("")
 
     # Applied Patches (collapsible <details> per branch, matching v4.6)
@@ -296,7 +296,7 @@ def main():
             patch_sections.append((f"Winlator glibc-specific ({g_branch})", g_applied))
 
     if patch_sections:
-        add("## Applied Patches")
+        add("## Patch yang Dipakai")
         add("")
         for summary, applied in patch_sections:
             add("<details>")
@@ -320,11 +320,11 @@ def main():
     if result:
         prev, commits = result
         prev_name = prev.get("tag_name", "previous release")
-        add(f"## Upstream Freedreno Changes Since {prev_name}")
+        add(f"## Perubahan Freedreno Upstream Sejak {prev_name}")
         if not commits:
-            add("No new commits under `src/freedreno`.")
+            add("Tidak ada commit baru di `src/freedreno`.")
         else:
-            add(f"{len(commits)} commits under `src/freedreno`, grouped by commit title.")
+            add(f"{len(commits)} commit di `src/freedreno`, dikelompokkan berdasarkan judul commit.")
             add("")
             for title, group in rn.group_commits(commits):
                 add("<details>")
@@ -333,25 +333,25 @@ def main():
                 for sha, subject in group[:MAX_UPSTREAM_COMMITS]:
                     add(f"- [`{sha[:10]}`]({MESA_WEB}/-/commit/{sha}) {rn.escape(subject)}")
                 if len(group) > MAX_UPSTREAM_COMMITS:
-                    add(f"- ... and {len(group) - MAX_UPSTREAM_COMMITS} more")
+                    add(f"- ... dan {len(group) - MAX_UPSTREAM_COMMITS} lagi")
                 add("")
                 add("</details>")
                 add("")
         add("")
 
     # GPU Support
-    add("## GPU Support")
-    add("Supports all GPUs currently supported by Mesa, including Adreno 6xx, 7xx, and 8xx series.")
-    add("For the complete and up-to-date device list, see:")
+    add("## Dukungan GPU")
+    add("Mendukung semua GPU yang saat ini didukung Mesa, termasuk seri Adreno 6xx, 7xx, dan 8xx.")
+    add("Untuk daftar perangkat lengkap dan terbaru, lihat:")
     add(f"{MESA_WEB}/-/blob/main/src/freedreno/common/freedreno_devices.py")
     add("")
 
     # Notes
-    add("## Notes")
-    add("- Graphics issues may still occur depending on the game or emulator.")
-    add("- Performance and compatibility vary by device, firmware, emulator version, and game.")
-    add("- Recommended memory mode: **sysmem** (`TU_DEBUG=sysmem`).")
-    add("- Experimental build.")
+    add("## Catatan")
+    add("- Masalah grafis masih bisa terjadi tergantung game atau emulator.")
+    add("- Performa dan kompatibilitas berbeda-beda tergantung perangkat, firmware, versi emulator, dan game.")
+    add("- Mode memori yang disarankan: **sysmem** (`TU_DEBUG=sysmem`).")
+    add("- Build eksperimental.")
     if glibc_info:
         add(
             "- The `.tzst` is a glibc build with X11 presentation, for Winlator and similar"
@@ -367,9 +367,9 @@ def main():
     add("")
 
     # Credits
-    add("## Credits")
+    add("## Kredit")
     add(
-        "Special thanks to **whitebelyash**, **Leb-Sun**, **Max Jividen (MaxsTechReview)**, "
+        "Terima kasih khusus kepada **whitebelyash**, **Leb-Sun**, **Max Jividen (MaxsTechReview)**, "
         "**Alex Sanz (AlexSanz0902)**, **Dhruv Mark Collins**, **Hugo223**, and **StevenMX**"
     )
 
