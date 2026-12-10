@@ -19,7 +19,7 @@ diff --git a/src/freedreno/common/freedreno_dev_info.h b/src/freedreno/common/fr
 index d0be37be..336142f6 100644
 --- a/src/freedreno/common/freedreno_dev_info.h
 +++ b/src/freedreno/common/freedreno_dev_info.h
-@@ -483,6 +483,11 @@ struct fd_dev_info {
+@@ -591,9 +591,14 @@ struct fd_dev_info {
  
        /* On a750+ SUBPASS_FENCE also implicitly does CCU_RESOLVE_CLEAN */
        bool subpass_fence_cleans_resolve;
@@ -28,20 +28,24 @@ index d0be37be..336142f6 100644
 +       * face projection (NaN, the zero vector) may hang the GPU.
 +       */
 +      bool cube_coord_hang_quirk;
-    } props;
  
- #define FD_QUIRK(info, name) (info)->quirks.name
+       /* Whether SP_PS_CNTL_1.WAVE_PAIR_MODE can dispatch FS wave pairs two
+        * at a time (A8XX_WAVE_PAIR_ENABLE). The two pairs get registers
+        * together.
+        */
+       bool has_fs_wave_pair_mode;
 diff --git a/src/freedreno/common/freedreno_devices.py b/src/freedreno/common/freedreno_devices.py
 index 8f4f4328..2fa865de 100644
 --- a/src/freedreno/common/freedreno_devices.py
 +++ b/src/freedreno/common/freedreno_devices.py
-@@ -1462,6 +1462,7 @@ a8xx_base = GPUProps(
+@@ -1438,7 +1438,8 @@ a8xx_base = GPUProps(
          round_robin_errata = False,
          max_texel_buffer_range_elements = (1 << 29) - 1,
          max_storage_buffer_range_bytes = (1 << 31) - 1,
 +        cube_coord_hang_quirk = True,
  
          QCTDD10204462 = False,
+         QCTDD10497382 = False,
          QCTDD11147232 = False,
 diff --git a/src/freedreno/ir3/ir3_nir.c b/src/freedreno/ir3/ir3_nir.c
 index df8e07b1..1937a9a1 100644
