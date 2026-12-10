@@ -2,6 +2,8 @@
 
 Custom Turnip (Mesa Freedreno Vulkan) builds for Android, with specific hardware tuning for **Adreno 710, 720, 722, and 810**, while retaining broad compatibility across **Adreno 6xx, 7xx, and 8xx**.
 
+**Tested and tuned for POCO X6 5G and Redmi Note 13 Pro 5G (Snapdragon 7s Gen 2 / Adreno 710).**
+
 ## Hardware Coverage
 - **Primary Tuning Focus:**
   - **Adreno 710:** Snapdragon 6 Gen 1, 6 Gen 3, 6s Gen 4, 7s Gen 2
