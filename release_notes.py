@@ -235,7 +235,7 @@ def main():
     add("> Not officially supported — do **not** report issues to Mesa upstream.")
     add("")
     add("## Support")
-    add("- Need help? https://t.me/vauzi_17")
+    add("- Need help? https://t.me/arqzey")
     add("")
     add("---")
     add("")
