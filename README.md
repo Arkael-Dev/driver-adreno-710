@@ -15,7 +15,7 @@ Custom Turnip (Mesa Freedreno Vulkan) builds for Android, with specific hardware
 - `Turnip-*-vX-sw.zip`: Tuned for Nintendo Switch emulators (Eden, etc.) with sysmem and color pipeline adjustments.
 - `Turnip-*-vX-win.zip`: Tuned for Winlator and DirectX emulation (DXVK / VKD3D-Proton).
 
-Latest releases: [GitHub Releases](https://github.com/Vauzi-17/710/releases)
+Latest releases: [GitHub Releases](https://github.com/Arkael-Dev/driver-adreno-710/releases)
 
 ## Runtime Configuration (`default_env.conf`)
 Optional environment variables can be overridden at runtime without rebuilding:  

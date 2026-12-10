@@ -166,7 +166,7 @@ def main():
     ) or primary_info.get("BUILD_VERSION", "")
     mesa_commit = primary_info["MESA_COMMIT"]
     mesa_ref_display = os.environ.get("MESA_REF_DISPLAY", "").strip() or "main"
-    repo = os.environ.get("GITHUB_REPOSITORY", "Vauzi-17/710")
+    repo = os.environ.get("GITHUB_REPOSITORY", "Arkael-Dev/driver-adreno-710")
     include_sha256 = os.environ.get("INCLUDE_SHA256", "false").lower() == "true"
 
     ndk_raw = android_info.get("NDK_VERSION", "")
