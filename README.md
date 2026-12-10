@@ -31,4 +31,6 @@ BUILD_VERSION=4.5 bash turnip_builder.sh
 ```
 
 ## Credits
+Mirrored from the original repository: [Vauzi-17/710](https://github.com/Vauzi-17/710).
+
 Special thanks to **whitebelyash**, **Leb-Sun**, **Max Jividen**, **Alex Sanz**, **Dhruv Mark Collins**, **Hugo223**, and **StevenMX** for their patches, research, and contributions.
