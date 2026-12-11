@@ -312,12 +312,12 @@ jobs:
         GH_TOKEN: ${{ github.token }}
       run: |
         if gh release view "$BUILD_VERSION" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-          gh release delete "$BUILD_VERSION" -R "$GITHUB_REPOSITORY" --cleanup-tag --yes
+          gh release delete "$BUILD_VERSION" -R "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
           echo "Deleted the old release ${BUILD_VERSION} and its tag."
         fi
         # The tag can exist without a release.
         if git ls-remote --exit-code --tags origin "refs/tags/${BUILD_VERSION}" >/dev/null; then
-          gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/tags/${BUILD_VERSION}"
+          gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/tags/${BUILD_VERSION}" || true
         fi
 
     - name: Release "turnip"
